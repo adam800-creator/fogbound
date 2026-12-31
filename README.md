@@ -2,7 +2,7 @@
 
 A two-player 3D story game for phones, played sideways, in English and Arabic. It runs in the browser with no install.
 
-**Playing together:** open the game, tap Menu, then Send link. The part of the link after `#` is a private room code, so share it only with your partner. The two phones talk directly to each other. The public PeerJS server only helps them find one another. Progress is saved in each phone's browser.
+**Playing together:** both phones need the same code. Open the game, tap Menu, then Send link, or type your partner's code in the Menu. Share the code only with your partner. The phones talk directly when the network allows it, and otherwise through public message relays, encrypted with a key made from the code. Progress is saved in each phone's browser.
 
 ## Credits
 
