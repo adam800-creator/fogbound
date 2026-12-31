@@ -1,3 +1,16 @@
+// Downloads that survive a weak connection: a stalled or broken file is fetched again instead of stopping the game.
+window.GRAB = async (url, onBytes) => {
+  for (let n = 0; ; n++) {
+    let got = 0, timer; const ctl = window.AbortController ? new AbortController() : null, watch = () => { clearTimeout(timer); timer = setTimeout(() => ctl?.abort(), window.FOG_STALL || 20000); };
+    try {
+      watch(); const r = await fetch(url + '?v=' + window.FOG_V, { signal: ctl?.signal, cache: n > 2 ? 'reload' : 'default' }); if (!r.ok) throw Error(url + ' ' + r.status); let o;
+      if (r.body?.getReader) { const rd = r.body.getReader(), L = []; for (;;) { const { done, value } = await rd.read(); if (done) break; watch(); L.push(value); got += value.length; onBytes?.(value.length); } o = new Uint8Array(got); let k = 0; for (const a of L) { o.set(a, k); k += a.length; } } else { o = new Uint8Array(await r.arrayBuffer()); onBytes?.(o.length); }
+      clearTimeout(timer); return o;
+    } catch (e) { clearTimeout(timer); if (got) onBytes?.(-got); if (n >= 9) { const x = Error('download ' + url); x.net = true; throw x; } dispatchEvent(new Event('fog-weak')); await new Promise(f => setTimeout(f, Math.min(8000, 700 * 1.6 ** n))); }
+  }
+};
+// Older phones cannot unpack pictures directly, so they get the classic way.
+window.openPic = blob => { const old = () => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(blob); i.onload = () => { ok(i); URL.revokeObjectURL(u); }; i.onerror = no; i.src = u; }); return window.createImageBitmap ? createImageBitmap(blob).catch(old) : old(); };
 // Two phones, one link. The part after # is the private room code. The phones talk directly to each other;
 // a public matchmaking server only helps them find one another. Everything is saved on both phones.
 (() => {

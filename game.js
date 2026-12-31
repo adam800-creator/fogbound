@@ -32,11 +32,12 @@ const seats = () => Object.entries(S.players).map(([id, p]) => ({ id, ...p })).f
 const two = () => seats().slice(0, 2), me = () => S.players[uid], mate = () => two().some(p => p.id === uid) ? two().find(p => p.id !== uid) || null : null;
 const side = () => two()[1]?.id === uid ? 'b' : 'a';
 const matePeer = () => { const m = mate(); return m && peers.filter(p => !p.sameTab && (p.by || p.presence.pid) === m.id && Number.isFinite(p.presence.x)).sort((a, b) => b.updatedAt - a.updatedAt)[0] || null; };
+addEventListener('fog-weak', () => { if (!loaded) $('loadt').textContent = T('weak'); });
 function prompt2(u) { window.prompt(T('inviteB'), u); }
 async function connect() {
   const goLocal = () => { local = true; uid = 'me'; const s = mem.get('save'); if (s) for (const k in S) Object.assign(S[k], s[k]); ready(); };
   const c = window.claude; if (!c?.use) return goLocal();
-  const slow = setTimeout(() => { $('loadt').textContent = T('slow'); }, 10000);
+  const slow = setTimeout(() => { $('loadt').textContent = T('load'); }, 10000);
   let user; [db, user, room] = await Promise.all(['db', 'user', 'room'].map(n => c.use(n).catch(() => null)));
   uid = await user?.id().catch(() => null) || null; if (!db || !uid) { clearTimeout(slow); return goLocal(); }
   if (await user.can?.('data.write').catch(() => null) === false) canWrite = false;
@@ -86,7 +87,7 @@ const npcs = {}, foes = {}, sparks = [], built = {}; let ghostM = null, avatar =
 const MP = { x: 196, z: 1, a: Math.PI, y: 0, rx: 196, rz: 1, spd: 0, act: null, sit: null, pair: null, lie: false, hp: 6, hurt: 0, hold: null }, OP = { x: 198, z: 1, a: 0, y: 0, tx: 198, tz: 1, ta: 0, spd: 0, on: false, act: null, zone: 'home' }, V = { yaw: Math.PI, pitch: .12, d: 3, touch: 0 };
 const DYN = { bed: ['bed', 0, .3], scope: ['scope', 0, 0], radio: ['desk', .2, 0], sofa: ['sofa', 0, .1], music: ['music', 0, 0], pouf: ['pouf', 0, 0], table: ['dtable', 0, 0] }, wp = k => { if (DYN[k]) return loc(...DYN[k]); const s = SPOTS[k]; return [Z[s[0]].x + s[1], Z[s[0]].z + s[2]]; }, lx = x => x - place.x, lz = z => z - place.z;
 function init3D() {
-  try { buildWorld($('cv')); } catch (e) { console.error(e); $('loadt').textContent = T('webgl'); return false; }
+  try { buildWorld($('cv')); } catch (e) { throw e; }
   for (const id in NPC) { const f = new Figure(NPC[id].look), b = blob(.5); f.g.add(b); b.position.y = .03; npcs[id] = { f, x: 0, z: 0, a: 0, spd: 0, on: false }; scn.add(f.g); }
   for (let i = 0; i < 4; i++) { const R = rand(i * 7 + 3), f = new Figure({ b: i % 2, h: [3, 6, 5, 9][i], hc: [2, 1, 3, 0][i], s: [0, 1, 1, 2][i], t: [1, 3, 2, 5][i], tc: [8, 0, 9, 3][i], p: [1, 1, 3, 1][i], pc: [0, 2, 0, 0][i], f: [1, 2, 1, 0][i] }), b = blob(.5); f.g.add(b); b.position.y = .03; npcs['w' + i] = { f, x: [-34, 20, -7, 7][i], z: [6.9, -6.9, 30, -36][i], a: 0, spd: 0, on: true, walker: [[[-42, 6.9], [-9, 6.9]], [[9, -6.9], [43, -6.9]], [[-6.9, 9], [-6.9, 43]], [[6.9, -43], [6.9, -9]]][i], leg: 0 }; scn.add(f.g); }
   return setZone('home'), true;
@@ -400,6 +401,6 @@ $('mate').onclick = () => mate() || menuSheet();
 function play() { mode = 'play'; $('ui').hidden = false; $('low').hidden = !!line; hear(); draw(); tell(); if (known) return; const s = step(), seen = mem.get('seen'); known = new Set([...Array(s).keys()]); mem.set('seen', s); if (!s) toast(T('drag')); else if (seen == null) scene([...STORY[0].end, ...(s > 1 ? STORY[s - 1].end : [])]); else for (let i = Math.max(seen, s - 2); i < s; i++) scene(STORY[i].end); check(); }
 function ready() { loaded = true; try { syncBuilds(); avatars(); drawWorldState(); } catch (e) { console.error(e); } $('load').hidden = true; MP.x = MP.rx = H0() + .6; MP.z = MP.rz = -.6; if (me()?.name) play(); else hello(); }
 const saved = window.claude?.hot; saved?.snapshot?.(() => ({ nameDraft }));
-const boot = d => { nameDraft = d?.nameDraft || ''; setLang(lang); if (!window.THREE) { $('loadt').textContent = T('webgl'); return; } $('loadt').textContent = T('load'); Promise.all([loadProps('props/'), loadHumans('people/', p => $('loadt').textContent = `${T('load')} ${Math.min(99, Math.round(p * 100))}%`)]).then(() => { if (init3D()) { requestAnimationFrame(frame); connect(); document.fonts?.ready.then(() => signs.forEach(d => d())); } }).catch(e => { console.error(e); $('loadt').textContent = T('slow'); }); };
+const boot = d => { nameDraft = d?.nameDraft || ''; setLang(lang); if (!window.THREE) { $('loadt').textContent = T('webgl'); return; } $('loadt').textContent = T('load'); Promise.all([loadProps('props/'), loadHumans('people/', p => $('loadt').textContent = `${T('load')} ${Math.min(99, Math.round(p * 100))}%`)]).then(() => { if (init3D()) { requestAnimationFrame(frame); connect(); document.fonts?.ready.then(() => signs.forEach(d => d())); } }).catch(e => { console.error(e); $('loadt').textContent = T(e?.net ? 'netErr' : 'phoneErr'); const b = btn(T('retryB'), () => location.reload(), 'go'); b.style.marginTop = '14px'; $('loadt').after(b); if (!e?.net) b.after(el('small', String(e?.message || e).slice(0, 140) + ' / ' + (navigator.userAgent.match(/OS [0-9_]+|Android [0-9.]+|Chrome\/[0-9]+|Version\/[0-9.]+/g) || []).join(' '))); }); };
 saved?.ready ? saved.ready(boot) : boot(saved?.data);
 }
