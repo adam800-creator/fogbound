@@ -60,19 +60,19 @@ input,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-rad
 #scui{position:absolute;right:26px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:2}#zoom{writing-mode:vertical-lr;direction:rtl;width:34px;height:52%;accent-color:var(--gold);background:none;border:0;padding:0;touch-action:none}
 .scoping #toast{top:auto;bottom:14px}.scoping #tools,.scoping #low,.scoping #quest,.scoping #hearts,.scoping #mate{visibility:hidden}.cr{font-size:13px;color:var(--mid);line-height:1.45}
 @media(max-width:350px){h1{font-size:34px}}
-.code{font-size:26px;font-weight:600;letter-spacing:.06em;color:var(--gold);user-select:all;-webkit-user-select:all}#mate{max-width:none!important}</style></head><body><div id="root">
+#steam{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:none}.emos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.emos button{display:grid;justify-items:center;gap:2px;font-size:13px;padding:8px 4px}.emos b{font-size:28px;line-height:1.1}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:40px;padding:5px 11px;font-size:15px}.chips button[aria-pressed=true]{outline:2px solid var(--gold);background:#f0c24b2e}.sw small{opacity:.75}.emo{font-size:30px;background:none!important;box-shadow:none!important;padding:0!important}.code{font-size:26px;font-weight:600;letter-spacing:.06em;color:var(--gold);user-select:all;-webkit-user-select:all}#mate{max-width:none!important}</style></head><body><div id="root">
 <canvas id="cv" tabindex="0" aria-label="Fogbound"></canvas><div id="vig"></div><div id="scope" hidden></div><div id="way" hidden dir="ltr"><i></i><span></span></div><div id="dot" hidden></div><div id="tags"></div><div id="stick" hidden dir="ltr"><i></i></div>
 <div id="ui" hidden>
   <div id="top"><div><div id="quest" role="status"></div><div id="hearts" role="img" hidden></div><button id="mate"></button></div><aside><div id="tools"><button id="bchat"></button><button id="btog"></button><button id="bdecor"></button><button id="bmenu"></button><canvas id="comp" aria-hidden="true"></canvas></div></aside></div>
-  <div id="low" dir="ltr"><button id="bgrab" hidden></button><div id="moves"><button id="bcrawl"></button><button id="bjump"></button></div><button id="act" disabled><span id="actl"></span><i></i></button></div><button id="feed" hidden dir="auto"></button>
+  <div id="low" dir="ltr"><button id="bgrab" hidden></button><div id="moves"><button id="bemo"></button><button id="bcrawl"></button><button id="bjump"></button></div><button id="act" disabled><span id="actl"></span><i></i></button></div><button id="feed" hidden dir="auto"></button>
   <div id="gbar" class="card" hidden><button id="gturn"></button><button id="gput" class="go"></button></div>
   <div id="scui" hidden dir="ltr"><input id="zoom" type="range" min="0" max="100" aria-label="Zoom"><button id="scdone" class="go"></button></div>
   <div id="place" class="card" hidden><p id="pt"></p><div><button id="pgo" class="go"></button><button id="pturn"></button><button id="pend"></button></div></div>
 </div>
 <div id="ask" class="card" hidden role="alertdialog"><p></p><div class="row"></div></div><div id="bar" class="card" hidden><p id="bart"></p><i dir="ltr"><span id="barm"></span></i><button id="barb" class="go"></button></div><div id="game" class="card" hidden><p id="gamet"></p><p id="games"></p><button id="gameb" aria-label="Tap"></button></div>
-<div id="toast" role="status"></div><div id="talk" class="card" hidden><h3></h3><p></p><div class="row"></div></div><div id="sheet" class="card" hidden></div><div id="hello" class="card" hidden></div>
+<canvas id="steam" hidden></canvas><div id="prog" class="card" hidden><p></p><i dir="ltr"><span></span></i></div><div id="toast" role="status"></div><div id="talk" class="card" hidden><h3></h3><p></p><div class="row"></div></div><div id="sheet" class="card" hidden></div><div id="hello" class="card" hidden></div>
 <div id="load"><h1>Fogbound</h1><h2 dir="rtl" lang="ar">مدينة الضباب</h2><p id="loadt">The fog is lifting</p></div><div id="fade"></div></div>
-<script src="three.min.js?v=67380f48"></script>
-<script src="peerjs.min.js?v=67380f48"></script><script src="link.js?v=67380f48"></script>
-<script>window.FOG_V = "67380f48";</script><script src="data.js?v=67380f48"></script><script src="human.js?v=67380f48"></script><script src="base.js?v=67380f48"></script><script src="figure.js?v=67380f48"></script><script src="home.js?v=67380f48"></script><script src="places.js?v=67380f48"></script><script src="game.js?v=67380f48"></script>
+<script src="three.min.js?v=22d3fec5"></script>
+<script src="peerjs.min.js?v=22d3fec5"></script><script src="link.js?v=22d3fec5"></script>
+<script>window.FOG_V = "22d3fec5";</script><script src="data.js?v=22d3fec5"></script><script src="human.js?v=22d3fec5"></script><script src="base.js?v=22d3fec5"></script><script src="figure.js?v=22d3fec5"></script><script src="home.js?v=22d3fec5"></script><script src="places.js?v=22d3fec5"></script><script src="game.js?v=22d3fec5"></script>
 </body></html>
