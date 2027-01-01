@@ -88,6 +88,6 @@ class Figure {
     if (this.tool) { const p = this.find('hand.L', _a, _qa).clone(), T1 = this.tool, both = hold === 'pad' || hold === 'box'; if (both) p.add(this.find('hand.R', _b, _qb)).multiplyScalar(.5); else p.add(_b.set(0, 0, 0).add(V3(...this.h.J[HU.m.bones.indexOf('middle1.L')]).sub(this.at('hand.L'))).applyQuaternion(_qa).multiplyScalar(.75)); T1.position.copy(p); const y = _c.copy(hold === 'torch' ? _b.set(0, .02, 1) : a1?.k === 'swing' ? _b.set(0, 1, .35).applyQuaternion(_qa) : c.dir).normalize().clone(), z = V3(0, -.6, .8).addScaledVector(y, .6 * y.y - .8 * y.z); if (z.lengthSq() < .001) z.set(1, 0, 0); z.normalize(); T1.quaternion.setFromRotationMatrix(_m1.makeBasis(V3().crossVectors(y, z), y, z)); }
   }
   place(x, y, z, a, lie) { const r = this.g.rotation; r.order = 'YXZ'; r.set(lie ? -Math.PI / 2 : 0, a, 0); this.g.position.set(x, y, z); }
-  free() { this.g.parent?.remove(this.g); for (const m of this.h.mats) m.dispose(); this.h.sk.boneTexture?.dispose?.(); }
+  free() { this.g.parent?.remove(this.g); this.g.traverse(m => { if (m.userData.own) m.geometry.dispose(); }); for (const m of this.h.mats) m.dispose(); this.h.sk.boneTexture?.dispose?.(); }
 }
 const FOOT0 = .1;

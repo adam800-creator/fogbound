@@ -20,7 +20,7 @@ window.openPic = blob => { const old = () => new Promise((ok, no) => { const i =
   const inLink = okRoom(clean(location.hash.slice(1))) ? clean(location.hash.slice(1)) : '', last = store.get('fog:last'), room = inLink || last || rnd(8), show = c => (c.toUpperCase().match(/.{1,4}/g) || []).join('-');
   store.set('fog:last', room); if (location.hash !== '#' + room) history.replaceState(null, '', '#' + room);
   addEventListener('hashchange', () => { if (clean(location.hash.slice(1)) !== room) location.reload(); });
-  const KEY = 'fog:' + room, box = store.get(KEY) || {}, uid = box.uid ||= 'p' + rnd(14), docs = new Map(Object.entries(box.docs || {}).filter(([p]) => okPath(p)));
+  const KEY = 'fog:' + room, box = store.get(KEY) || {}, uid = box.uid ||= 'p' + rnd(14), old = p => { const m = /^flags\/[dcr]_(\d{4}-\d\d-\d\d)_/.exec(p); return !!m && Date.now() - Date.parse(m[1]) > 864e6; }, docs = new Map(Object.entries(box.docs || {}).filter(([p]) => okPath(p) && !old(p)));
   { const c = store.get('fog:carry'); if (c) { if (c.to === room && c.player && !docs.has('players/' + uid)) docs.set('players/' + uid, { v: c.player, t: Date.now() }); store.set('fog:carry', null); } }
   let saveT = 0; const flush = () => { clearTimeout(saveT); saveT = 0; box.docs = Object.fromEntries(docs); store.set(KEY, box); }, save = () => { saveT ||= setTimeout(flush, 400); };
   // Only the two of you live here. If one of you comes back in another browser, that one takes the place of the old one.
@@ -57,7 +57,7 @@ window.openPic = blob => { const old = () => new Promise((ok, no) => { const i =
     if (mateId !== from) { if (live() && Date.now() - heard < 9000) return; mateId = from; theirs = null; lastQ = lastS = 0; if (box.mate !== from) { box.mate = from; save(); } heard = Date.now(); send({ hi: 1 }); all(); putAt = 0; put(); fire('players'); look(); crowd(); if (!line()) again('a', 300); }
     else if (m.hi && Date.now() - (got.t || 0) > 2500) { got.t = Date.now(); all(); put(); }
     heard = Date.now();
-    if (Array.isArray(m.d)) { const hit = new Set; for (const q of m.d) { if (!Array.isArray(q)) continue; const [p, v, t] = q; if (!okPath(p) || !Number.isFinite(t) || (v !== null && typeof v !== 'object') || (docs.get(p)?.t || 0) >= t) continue; docs.set(p, { v, t }); hit.add(p.split('/')[0]); } if (hit.size) { save(); hit.forEach(fire); } }
+    if (Array.isArray(m.d)) { const hit = new Set; for (const q of m.d) { if (!Array.isArray(q)) continue; const [p, v, t] = q; if (!okPath(p) || old(p) || !Number.isFinite(t) || (v !== null && typeof v !== 'object') || (docs.get(p)?.t || 0) >= t) continue; docs.set(p, { v, t }); hit.add(p.split('/')[0]); } if (hit.size) { save(); hit.forEach(fire); } }
     if (m.p && typeof m.p === 'object') { const v = +m.s || 0, q = +m.q || 0; if (v > lastS || v === lastS && q > lastQ) { lastS = v; lastQ = q; theirs = m.p; crowd(); } }
     if (Number.isFinite(m.g) && m.g !== sum() && Date.now() - (got.g || 0) > 6000) { got.g = Date.now(); all(); }
   }
